@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   noAppend?: boolean
+  text?: string
 }>()
 
 const showCreate = defineModel<boolean>()
@@ -9,6 +10,7 @@ const showCreate = defineModel<boolean>()
 <template>
   <div class="top-table-bar overflow-x-auto">
     <div class="flex min-w-full w-max items-center gap-2 px-3 py-2">
+      <span v-if="text" class="mr-1 shrink-0 text-sm font-medium">{{ text }}</span>
       <VBtn
         v-if="!noAppend"
         prepend-icon="mdi-plus"

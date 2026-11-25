@@ -31,8 +31,18 @@ let startPosY = 0
 function ignorePointer(e: PointerEvent): boolean {
   const t = e.target as Element | null
   if (!t) return true
-  if (t.closest('button, a, input, textarea, select, label, [contenteditable], [data-slot="dialog-close"]')) return true
-  if (t.closest('[data-slot="dialog-content"] [data-scrollable], [data-slot="dialog-content"] [class*="overflow"]')) return true
+  if (
+    t.closest(
+      'button, a, input, textarea, select, label, [contenteditable], [data-slot="dialog-close"]',
+    )
+  )
+    return true
+  if (
+    t.closest(
+      '[data-slot="dialog-content"] [data-scrollable], [data-slot="dialog-content"] [class*="overflow"]',
+    )
+  )
+    return true
   return false
 }
 

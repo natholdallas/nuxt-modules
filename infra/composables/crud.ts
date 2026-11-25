@@ -4,10 +4,13 @@ import { ref, shallowRef } from 'vue'
 // Example:
 // const { mi, mo, sc, su, sr, reset } = useCrud<>()
 export function useCrud<I, O = I>(mi?: I, mo?: O) {
-  if (!mo) mo = cloneDeep<any>(mi)
+  // Keep pristine copies: `v-model` mutates the objects inside the refs, so
+  // cloning the original argument on reset would clone the edited values.
+  const initialMi = mi === undefined ? undefined : cloneDeep(mi)
+  const initialMo = mo === undefined ? cloneDeep<any>(mi) : cloneDeep(mo)
   const crud = {
-    mi: ref(mi!),
-    mo: ref(mo!),
+    mi: ref(cloneDeep(initialMi) as I),
+    mo: ref(cloneDeep(initialMo) as O),
     sc: shallowRef(false),
     su: shallowRef(false),
     sr: shallowRef(false),
@@ -18,8 +21,8 @@ export function useCrud<I, O = I>(mi?: I, mo?: O) {
       crud.sc.value = false
       crud.su.value = false
       crud.sr.value = false
-      crud.mi.value = cloneDeep(mi)
-      crud.mo.value = cloneDeep(mo)
+      crud.mi.value = cloneDeep(initialMi) as I
+      crud.mo.value = cloneDeep(initialMo) as O
     },
     smc(v?: Partial<I>) {
       if (v) {

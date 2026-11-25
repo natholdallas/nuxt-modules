@@ -22,9 +22,9 @@ const show = ref(false)
     v-model="model"
     @click:append-inner="show = !show"
     :type="show ? 'text' : 'password'"
-    :append-inner-icon="show ? 'i-mdi:eye' : 'i-mdi:eye-off'"
+    :append-inner-icon="show ? 'mdi-eye' : 'mdi-eye-off'"
     :label="label"
-    :counter="20"
+    :counter="50"
     :rules="rules"
   />
 </template>
