@@ -44,11 +44,14 @@ export default defineNuxtModule({
           short_name: 'App',
           theme_color: '#141414',
           description: 'App',
+          // Reference the favicon that every app actually ships. The previous
+          // `icon.png` did not exist in any app's public/ directory, so the
+          // manifest pointed at a 404 once PWA was enabled.
           icons: [
             {
-              src: 'icon.png',
-              sizes: '512x512',
-              type: 'image/png',
+              src: 'favicon.ico',
+              sizes: '64x64 32x32 24x24 16x16',
+              type: 'image/x-icon',
             },
           ],
           display: 'standalone',
@@ -68,8 +71,13 @@ export default defineNuxtModule({
     nuxt.options.experimental.typedPages = true
     nuxt.options.future.compatibilityVersion = 4
     nuxt.options.experimental.viteEnvironmentApi = true
-    nuxt.options.runtimeConfig.public.apiBase = ''
-    nuxt.options.build.analyze = true
+    // Do NOT hard-code runtimeConfig.public.apiBase here. Module setup runs after
+    // the app's nuxt.config.ts, so assigning it would silently override an app
+    // that sets its own value. Nuxt already resolves NUXT_PUBLIC_API_BASE from
+    // the environment; main.sh derives it from domains[]/app_env at build time.
+    // Bundle analysis is opt-in: it slows every build and emits nothing unless
+    // the app actually inspects the report.
+    nuxt.options.build.analyze = process.env.ANALYZE === 'true'
     nuxt.options.vite.build = defu(nuxt.options.vite.build, {
       terserOptions: {
         compress: {
