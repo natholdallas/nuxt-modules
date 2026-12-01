@@ -85,7 +85,6 @@ export default {
   'err.sign.in.failed': '使用者名稱或密碼錯誤',
   'err.sign.up.failed': '使用者名稱可能已存在',
   'err.operation.failed': '操作失敗',
-  'err.code.in.use': '該代號已被入單/帳號引用，不能刪除，請改用「停用」',
   'err.invalid.suffixes.img': '圖片必須是以下格式：jpg、png、webp、jpeg',
   'err.invalid.suffixes.vid': '影片上傳格式必須是：mp4',
   'err.invalid.media': '媒體檔案無效',

@@ -14,7 +14,7 @@ onMounted(() => {
   <VSnackbar
     v-model="snackbar.show"
     :timeout="snackbar.timeout"
-    location="top"
+    location="bottom"
     @after-leave="advanceSnackbar"
   >
     {{ snackbar.message }}

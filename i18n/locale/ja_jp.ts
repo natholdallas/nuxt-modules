@@ -85,10 +85,8 @@ export default {
   'err.sign.in.failed': 'ユーザー名またはパスワードが正しくありません',
   'err.sign.up.failed': 'ユーザー名は既に存在する可能性があります',
   'err.operation.failed': '操作に失敗しました',
-  'err.code.in.use':
-    'このコードは入金/アカウントで使用されており削除できません。「無効化」で対応してください',
-  'err.invalid.suffixes.img': '画像的形式は以下のみです：jpg、png、webp、jpeg',
-  'err.invalid.suffixes.vid': '视频の形式は以下のみです：mp4',
+  'err.invalid.suffixes.img': '画像の形式は jpg、png、webp、jpeg のみです',
+  'err.invalid.suffixes.vid': '動画の形式は mp4 のみです',
   'err.invalid.media': 'メディアファイルが無効です',
   'err.upload.failed': 'アップロードに失敗しました',
   'err.media.in.use': 'このメディアは使用中のため削除できません',
