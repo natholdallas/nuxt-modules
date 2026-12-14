@@ -17,7 +17,11 @@ const isLoading = computed(() =>
 
 <template>
   <div :class="[scroll ? 'overflow-auto' : undefined, 'size-full min-h-0 flex flex-col relative']">
-    <VProgressLinear :active="isLoading" :indeterminate="isLoading" class="absolute inset-x-0 top-0 z-10" />
+    <VProgressLinear
+      :active="isLoading"
+      :indeterminate="isLoading"
+      class="absolute inset-x-0 top-0 z-10"
+    />
     <div :class="[$attrs.class, scroll ? undefined : 'min-h-0 flex-1']">
       <slot></slot>
     </div>

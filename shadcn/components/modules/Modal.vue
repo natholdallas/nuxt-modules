@@ -55,7 +55,9 @@ function schedule() {
 function ignorePointer(e: PointerEvent): boolean {
   const t = e.target as Element | null
   if (!t || !t.closest('[data-drag-handle]')) return true
-  return !!t.closest('button, a, input, textarea, select, label, [contenteditable], [data-slot="dialog-close"]')
+  return !!t.closest(
+    'button, a, input, textarea, select, label, [contenteditable], [data-slot="dialog-close"]',
+  )
 }
 
 function onPointerDown(e: PointerEvent) {
@@ -103,7 +105,8 @@ function finish() {
   window.removeEventListener('blur', finish)
   if (dragEl) {
     dragEl.removeEventListener('lostpointercapture', finish)
-    if (pointerId !== null && dragEl.hasPointerCapture?.(pointerId)) dragEl.releasePointerCapture(pointerId)
+    if (pointerId !== null && dragEl.hasPointerCapture?.(pointerId))
+      dragEl.releasePointerCapture(pointerId)
     dragEl.style.transition = ''
   }
   dragEl = null
@@ -132,7 +135,11 @@ const contentClass = computed(() => [
 
 <template>
   <UiDialog v-model:open="open" modal>
-    <UiDialogContent :class="contentClass" @pointerdown="onPointerDown" @pointermove="onPointerMove">
+    <UiDialogContent
+      :class="contentClass"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+    >
       <div data-drag-handle class="touch-none select-none">
         <UiDialogTitle>{{ title ?? '' }}</UiDialogTitle>
         <UiDialogDescription>{{ description ?? '' }}</UiDialogDescription>
